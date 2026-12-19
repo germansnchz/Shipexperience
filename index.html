@@ -94,12 +94,13 @@ h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em}
 
 /* NAV */
 nav{position:sticky;top:0;z-index:300;background:rgba(75,52,128,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:84px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-box{background:var(--vd);border-radius:14px;padding:6px;display:flex}
-.brand-box img{width:44px;height:44px;object-fit:contain}
+.brand-box{background:var(--vd);border-radius:16px;padding:7px;display:flex;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.brand-box img{width:58px;height:58px;object-fit:contain}
+.brand-box.lg img{width:72px;height:72px}
 .brand-txt{display:flex;flex-direction:column;line-height:1.1}
-.brand-txt b{font-weight:800;font-size:17px;letter-spacing:.06em}
+.brand-txt b{font-weight:800;font-size:20px;letter-spacing:.06em}
 .brand-txt span{font-weight:600;font-size:9.5px;letter-spacing:.28em;color:var(--g);text-transform:uppercase}
 .nav-links{display:none;gap:4px}
 .nav-links a{font-weight:600;font-size:13px;color:var(--l);text-decoration:none;padding:8px 14px;border-radius:999px;transition:.2s}
@@ -108,18 +109,44 @@ nav{position:sticky;top:0;z-index:300;background:rgba(75,52,128,.92);backdrop-fi
 .nav-r{display:flex;align-items:center;gap:10px}
 .menu-btn{background:transparent;border:1px solid var(--line);color:var(--l);border-radius:999px;padding:9px 14px;font-weight:600;font-size:12px;cursor:pointer}
 .menu-btn:hover{color:var(--c)}
-.dd{position:absolute;right:clamp(18px,4vw,36px);top:76px;background:var(--vd);border:1px solid var(--line);border-radius:16px;min-width:250px;padding:8px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.2s;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.dd{position:absolute;right:clamp(18px,4vw,36px);top:88px;background:var(--vd);border:1px solid var(--line);border-radius:16px;min-width:250px;padding:8px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.2s;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .dd.open{opacity:1;pointer-events:all;transform:none}
 .dd small{display:block;padding:10px 14px;font-size:11px;color:var(--l);font-weight:600}
 .dd small b{color:var(--g)}
 .dd a,.dd button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--c);font-family:inherit;font-weight:600;font-size:13px;padding:11px 14px;border-radius:10px;cursor:pointer;text-decoration:none}
 .dd a:hover,.dd button:hover{background:rgba(255,255,255,.08);color:var(--g)}
 
+/* BANNER CARIBE */
+.cb{position:relative;width:100%;height:clamp(320px,44vw,580px);overflow:hidden;background:radial-gradient(900px 500px at 80% 0%,rgba(245,166,35,.35),transparent 60%),var(--vd);isolation:isolate}
+.cb-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;z-index:0}
+.cb-slide.on{opacity:1;z-index:1}
+.cb-slide img{width:100%;height:100%;object-fit:cover;object-position:center;image-rendering:auto;display:block;max-width:none}
+.cb::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(42,27,77,.88) 0%,rgba(42,27,77,.55) 42%,rgba(42,27,77,.05) 78%),linear-gradient(0deg,rgba(42,27,77,.6) 0%,transparent 40%);pointer-events:none}
+.cb-in{position:absolute;inset:0;z-index:3;display:flex;align-items:center}
+.cb-txt{max-width:560px}
+.cb-tag{display:inline-flex;align-items:center;gap:8px;background:var(--vd);border:1px solid rgba(245,166,35,.5);color:var(--g);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+.cb-tag i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
+.cb h2{font-size:clamp(2rem,6vw,4.2rem);margin-bottom:14px;text-shadow:0 2px 24px rgba(42,27,77,.5)}
+.cb p{font-size:clamp(.95rem,1.4vw + .4rem,1.15rem);color:var(--c);margin-bottom:24px;max-width:460px;text-shadow:0 1px 14px rgba(42,27,77,.6)}
+.cb-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cb-fine{font-size:11.5px;font-weight:600;color:var(--l)}
+.cb-dots{position:absolute;z-index:4;left:clamp(18px,4vw,36px);bottom:16px;display:flex;gap:8px}
+.cb-dots button{width:8px;height:8px;border-radius:999px;border:none;background:rgba(255,248,236,.45);cursor:pointer;padding:0;transition:.3s}
+.cb-dots button.on{width:26px;background:var(--g)}
+
+/* LOGO: caja violeta oscuro, esquinas redondeadas, arriba a la derecha */
+.logo-tr{position:absolute;top:clamp(14px,3vw,28px);right:clamp(14px,4vw,36px);z-index:5;background:var(--vd);border-radius:clamp(14px,2vw,22px);padding:clamp(8px,1.2vw,14px);box-shadow:0 12px 34px rgba(0,0,0,.35);display:flex}
+.logo-tr img{width:clamp(76px,11.5vw,144px);height:auto;object-fit:contain;max-width:none}
+.card-logo{position:absolute;top:14px;right:14px;z-index:2;background:var(--vd);border-radius:14px;padding:7px;display:flex;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card-logo img{width:52px;height:52px;object-fit:contain;max-width:none}
+.m-logo{position:absolute;top:14px;left:14px;z-index:3;background:var(--vd);border-radius:14px;padding:7px;display:flex}
+.m-logo img{width:56px;height:56px;object-fit:contain;max-width:none}
+
 /* HERO */
 .hero{position:relative;min-height:clamp(560px,86vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:var(--v)}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(245,166,35,.22),transparent 60%),radial-gradient(900px 700px at -10% 110%,#2A1B4D,transparent 65%),var(--v);background-size:cover;background-position:center}
 .hero-bg.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,77,.35) 0%,rgba(42,27,77,.55) 45%,rgba(42,27,77,.95) 100%)}
-.hero-in{position:relative;z-index:2;width:100%;padding:clamp(48px,10vw,110px) 0 clamp(44px,7vw,80px)}
+.hero-in{position:relative;z-index:2;width:100%;padding:clamp(120px,16vw,170px) 0 clamp(44px,7vw,80px)}
 .hero h1{font-size:clamp(2.4rem,7.5vw,5.4rem);max-width:900px;margin-bottom:22px}
 .hero p.lead{font-size:clamp(1rem,1.6vw + .5rem,1.25rem);color:var(--l);max-width:560px;margin-bottom:34px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -315,6 +342,56 @@ textarea.inp{height:84px;padding:12px 14px;resize:vertical;font-weight:400}
 .pg-body a{color:var(--g);font-weight:600}
 .pg-body .hl{background:rgba(245,166,35,.12);border-left:3px solid var(--g);border-radius:0 12px 12px 0;padding:12px 16px;color:var(--c);font-size:14px;margin-bottom:12px}
 .pg-body .btn{margin-top:20px}
+/* MÓVIL */
+@media(max-width:640px){
+  .nav-in{height:68px;gap:8px}
+  .brand{gap:8px}
+  .brand-box{padding:5px;border-radius:13px}
+  .brand-box img{width:46px;height:46px}
+  .brand-box.lg img{width:56px;height:56px}
+  .brand-txt b{font-size:16px}
+  .brand-txt span{font-size:8.5px;letter-spacing:.22em}
+  .menu-btn{display:none}
+  .nav-r .btn.sm{padding:9px 14px;font-size:12px}
+  .dd{top:72px;left:16px;right:16px;min-width:0}
+  .cb{height:auto;min-height:clamp(470px,128vw,600px)}
+  .cb::after{background:linear-gradient(0deg,rgba(42,27,77,.95) 0%,rgba(42,27,77,.72) 46%,rgba(42,27,77,.1) 85%)}
+  .cb-in{align-items:flex-end;padding-bottom:44px}
+  .cb-tag{font-size:10px;padding:7px 12px;margin-bottom:12px}
+  .cb h2{font-size:clamp(1.85rem,9vw,2.4rem)}
+  .cb p{font-size:.95rem;margin-bottom:18px}
+  .cb-cta .btn{width:100%}
+  .cb-fine{width:100%;text-align:center}
+  .cb-dots{bottom:16px;left:50%;transform:translateX(-50%)}
+  .logo-tr img{width:78px}
+  .hero{min-height:0}
+  .hero-in{padding:112px 0 44px}
+  .hero h1{font-size:clamp(2.2rem,11vw,3rem)}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-chips{margin-top:28px;gap:8px}
+  .chip{font-size:11px;padding:8px 12px}
+  .finder{margin-top:-24px}
+  .card{min-height:440px}
+  .card h3{font-size:1.35rem}
+  .card-logo img{width:46px;height:46px}
+  .m-hero{height:210px}
+  .m-body{padding:20px 18px 24px}
+  .m-hero-t{padding:18px}
+  .co{padding:18px 16px}
+  .row2{grid-template-columns:1fr}
+  .co-nav{flex-direction:column-reverse}
+  .share button{flex:1 1 100%}
+  .step{padding:18px}
+  .pg-head,.pg-body{padding-left:20px;padding-right:20px}
+  .ov{padding:0;align-items:flex-end}
+  .mdl{max-width:none;border-radius:24px 24px 0 0;max-height:94vh}
+  .m-hero{border-radius:24px 24px 0 0}
+  .waf{right:14px;bottom:14px;padding:14px;font-size:0}
+  .waf svg{width:24px;height:24px}
+  footer{padding-bottom:84px}
+  .f-top{flex-direction:column;align-items:flex-start}
+}
+@media(min-width:641px) and (max-width:899px){.hero-in{padding-top:140px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -325,7 +402,7 @@ textarea.inp{height:84px;padding:12px 14px;resize:vertical;font-weight:400}
 <nav>
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Ship Experience">
-      <span class="brand-box"><img src="/assets/logo.webp" alt="" width="44" height="44" fetchpriority="high"></span>
+      <span class="brand-box"><img src="/assets/logo.webp" alt="" width="58" height="58" fetchpriority="high"></span>
       <span class="brand-txt"><b>SHIP</b><span>Experience</span></span>
     </a>
     <div class="nav-links">
@@ -351,9 +428,28 @@ textarea.inp{height:84px;padding:12px 14px;resize:vertical;font-weight:400}
   </div>
 </nav>
 
+<!-- BANNER CARIBE -->
+<section class="cb" id="cb" aria-label="Viajes al Caribe en cuotas sin interés">
+  <div id="cb-slides"></div>
+  <div class="wrap cb-in">
+    <div class="cb-txt">
+      <span class="cb-tag"><i></i>Caribe · Punta Cana</span>
+      <h2>Viajá al <span class="gold">Caribe</span><br>en cuotas sin interés</h2>
+      <p>Playas de ensueño, todo resuelto por personas reales. Elegí tu salida y financiala sin interés.</p>
+      <div class="cb-cta">
+        <button class="btn" onclick="openWA('Hola! Quiero info sobre los viajes al Caribe / Punta Cana en cuotas sin interés')">Consultar Caribe</button>
+        <span class="cb-fine">Cuotas sin interés · Consultá condiciones</span>
+      </div>
+    </div>
+  </div>
+  <div class="logo-tr"><img src="/assets/logo.webp" alt="Ship Experience" width="144" height="144" loading="eager"></div>
+  <div class="cb-dots" id="cb-dots"></div>
+</section>
+
 <!-- HERO -->
 <header class="hero">
   <div class="hero-bg" id="hero-bg"></div>
+  <div class="logo-tr"><img src="/assets/logo.webp" alt="Ship Experience" width="144" height="144" loading="lazy"></div>
   <div class="wrap hero-in">
     <span class="eyebrow">Inteligencia Artesanal</span>
     <h1>Viajá <span class="gold">como vos querés.</span></h1>
@@ -479,7 +575,7 @@ textarea.inp{height:84px;padding:12px 14px;resize:vertical;font-weight:400}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <a class="brand" href="/"><span class="brand-box" style="background:var(--v)"><img src="/assets/logo.webp" alt="Ship Experience" width="44" height="44" loading="lazy"></span>
+      <a class="brand" href="/"><span class="brand-box lg" style="background:var(--v)"><img src="/assets/logo.webp" alt="Ship Experience" width="72" height="72" loading="lazy"></span>
         <span class="brand-txt"><b>SHIP</b><span>Experience</span></span></a>
       <div class="f-links">
         <button onclick="openPage('nosotros')">Quiénes somos</button>
@@ -506,7 +602,7 @@ textarea.inp{height:84px;padding:12px 14px;resize:vertical;font-weight:400}
 <div class="ov" id="pack-modal" role="dialog" aria-modal="true" aria-label="Detalle del viaje">
   <div class="mdl">
     <button class="mdl-x" onclick="closeModal()" aria-label="Cerrar">✕</button>
-    <div class="m-hero"><img id="m-img" src="" alt="">
+    <div class="m-hero"><img id="m-img" src="" alt=""><span class="m-logo"><img src="/assets/logo.webp" alt="Ship Experience" width="56" height="56"></span>
       <div class="m-hero-t"><span class="tag" id="m-badge"></span><h2 id="m-dest"></h2><p id="m-dates"></p></div></div>
     <div class="m-body">
       <div class="m-hotel" id="m-hotel"></div>
@@ -611,6 +707,44 @@ function fetchWithRetry(url,{timeout=8000,retries=2}={}){
       .catch(e=>{clearTimeout(t); if(n>0) return attempt(n-1); throw e;}); };
   return attempt(retries);
 }
+
+/* Banner Caribe: fotos de playa propias, a máxima calidad (subir originales sin recomprimir, ancho recomendado ≥ 2400 px).
+   Completar con las rutas de las fotos subidas a /assets/. Vacío = fondo violeta de marca. */
+const DRIVE_IMG = (id,w=2560)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+w; // original de Drive (carpeta PUNTA CANA), resolución alta
+const BANNER_CARIBE_PHOTOS = [
+  DRIVE_IMG('1C250FCvJvfQWKkSwVQhwUV6B_byuY2Nd'), // 20251111_162801.jpg
+  DRIVE_IMG('1nGPst-avYe3kvRmyu4aQgm5Y9joBN6oF'), // 20251111_162812.jpg
+  DRIVE_IMG('1dTQ-O8hDjyYMlUKkEdbdPSWy5ca2cOeD'), // 20251111_162822.jpg
+  DRIVE_IMG('1JB1o_YqhFaMvSGXIYpJDh3NWwj6tHklt'), // 20251111_162838.jpg
+  DRIVE_IMG('14DkhZy85GzbA8xPm3qbYYlhTuXRURDve'), // 20251112_064023.jpg
+  DRIVE_IMG('1g4jpLCO63Z8aoS8bMBDxrXG_SMBRMEYg')  // 20251112_064044.jpg
+];
+const BANNER_CARIBE_INTERVAL = 6000;
+(function(){
+  const box=document.getElementById('cb-slides'), dots=document.getElementById('cb-dots');
+  if(!box) return;
+  let cur=0, t=null;
+  function go(n,manual){
+    const sl=box.children, ds=dots.children; if(sl.length<2) return;
+    sl[cur].classList.remove('on'); ds[cur].classList.remove('on');
+    cur=n%sl.length; sl[cur].classList.add('on'); ds[cur].classList.add('on');
+    if(manual) start();
+  }
+  function start(){ clearInterval(t); if(box.children.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches) t=setInterval(()=>go(cur+1),BANNER_CARIBE_INTERVAL); }
+  // Cada foto se agrega solo si carga bien (si falla una, no deja un hueco en el banner)
+  BANNER_CARIBE_PHOTOS.forEach((src,i)=>{
+    const im=new Image(); im.decoding='async'; im.alt='Playa del Caribe — Punta Cana';
+    im.onload=()=>{
+      const sl=document.createElement('div'); sl.className='cb-slide'; sl.appendChild(im); box.appendChild(sl);
+      const idx=box.children.length-1;
+      const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Foto '+(idx+1));
+      d.onclick=()=>go(idx,true); dots.appendChild(d);
+      if(idx===0){ sl.classList.add('on'); d.classList.add('on'); }
+      start();
+    };
+    im.src=src;
+  });
+})();
 
 /* Hero con foto propia opcional */
 if (HERO_PHOTO){ const h=$('hero-bg'); h.style.backgroundImage='url("'+HERO_PHOTO+'")'; h.classList.add('photo'); }
@@ -732,7 +866,7 @@ function cardHTML(p){
   const inc=p.inc.slice(0,4).map(i=>`<li>${escHTML(i)}</li>`).join('');
   const img=p.photo?`<img class="card-img" src="${escAttr(p.photo)}" alt="${escAttr(p.title)}" loading="lazy" decoding="async">`:'';
   return `<article class="card${p.agotado?' soldout':''}" data-id="${escAttr(p.id)}" tabindex="0" role="button" aria-label="Ver detalle de ${escAttr(p.title)}">
-    ${img}${p.badge?`<span class="card-badge">${escHTML(p.badge)}</span>`:''}
+    ${img}<span class="card-logo"><img src="/assets/logo.webp" alt="" width="52" height="52" loading="lazy"></span>${p.badge?`<span class="card-badge">${escHTML(p.badge)}</span>`:''}
     <div class="card-body"><h3>${escHTML(p.title)}</h3><div class="dates">${escHTML(p.dates)}</div>
     ${p.hotel?`<div class="hotel">${escHTML(p.hotel)}</div>`:''}<ul>${inc}</ul>
     ${p.warn?`<div class="warn">⚠ ${escHTML(p.warn)}</div>`:''}
